@@ -1,0 +1,5 @@
+# Preserve LF line endings across OSes so verify_submission.py SHA-256 checks never break on Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary

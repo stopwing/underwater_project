@@ -1,0 +1,52 @@
+{
+  "source_name": "extra_A_2_green_statue.png",
+  "width": 1200,
+  "height": 999,
+  "valid_pixels": 1198800,
+  "mask": {
+    "alpha_gt_zero": false,
+    "black_border_mode": "auto",
+    "remove_black_border": false,
+    "black_border_pixels": 0
+  },
+  "white_balance": {
+    "gain_limits": [
+      0.65,
+      1.35
+    ],
+    "rgb_means": [
+      0.14592938363172564,
+      0.58758753851515,
+      0.38782558702717174
+    ],
+    "reference_intensity": 0.43275888773537663,
+    "raw_rgb_gains": [
+      2.965536322880028,
+      0.7365011327996682,
+      1.1158595570050842
+    ],
+    "rgb_gains": [
+      1.35,
+      0.7365011327996682,
+      1.1158595570050842
+    ],
+    "clipped_fraction": 0.0
+  },
+  "bilateral": {
+    "window_size": 5,
+    "spatial_sigma_pixels": 1.5,
+    "range_sigma": 0.05,
+    "boundary": "reflect without repeating endpoints"
+  },
+  "clahe": {
+    "tile_rows": 8,
+    "tile_columns": 8,
+    "histogram_bins": 256,
+    "clip_factor": 2
+  },
+  "gamut_limited_fraction": {
+    "denoised": 0.0,
+    "candidate_2": 0.0
+  },
+  "elapsed_seconds": 1.5044246999896131
+}

@@ -1,0 +1,52 @@
+{
+  "source_name": "extra_A_1_clear_coral.png",
+  "width": 640,
+  "height": 480,
+  "valid_pixels": 307200,
+  "mask": {
+    "alpha_gt_zero": false,
+    "black_border_mode": "auto",
+    "remove_black_border": false,
+    "black_border_pixels": 0
+  },
+  "white_balance": {
+    "gain_limits": [
+      0.65,
+      1.35
+    ],
+    "rgb_means": [
+      0.5033758169934347,
+      0.49769000204242353,
+      0.5091822023080439
+    ],
+    "reference_intensity": 0.5007001715430566,
+    "raw_rgb_gains": [
+      0.994684596756437,
+      1.0060482820395826,
+      0.9833418553780168
+    ],
+    "rgb_gains": [
+      0.994684596756437,
+      1.0060482820395826,
+      0.9833418553780168
+    ],
+    "clipped_fraction": 0.0007552083333333333
+  },
+  "bilateral": {
+    "window_size": 5,
+    "spatial_sigma_pixels": 1.5,
+    "range_sigma": 0.05,
+    "boundary": "reflect without repeating endpoints"
+  },
+  "clahe": {
+    "tile_rows": 8,
+    "tile_columns": 8,
+    "histogram_bins": 256,
+    "clip_factor": 2
+  },
+  "gamut_limited_fraction": {
+    "denoised": 8.7890625e-05,
+    "candidate_2": 0.00806640625
+  },
+  "elapsed_seconds": 0.3635680000006687
+}

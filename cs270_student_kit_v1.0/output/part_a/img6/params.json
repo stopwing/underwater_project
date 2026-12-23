@@ -1,0 +1,52 @@
+{
+  "source_name": "img6.png",
+  "width": 946,
+  "height": 706,
+  "valid_pixels": 667876,
+  "mask": {
+    "alpha_gt_zero": false,
+    "black_border_mode": "auto",
+    "remove_black_border": false,
+    "black_border_pixels": 0
+  },
+  "white_balance": {
+    "gain_limits": [
+      0.65,
+      1.35
+    ],
+    "rgb_means": [
+      0.3181624415664116,
+      0.5787539520951702,
+      0.46878687942445907
+    ],
+    "reference_intensity": 0.48830084416261027,
+    "raw_rgb_gains": [
+      1.534753259242527,
+      0.8437105999793054,
+      1.0416265164291905
+    ],
+    "rgb_gains": [
+      1.35,
+      0.8437105999793054,
+      1.0416265164291905
+    ],
+    "clipped_fraction": 0.008896861093975528
+  },
+  "bilateral": {
+    "window_size": 5,
+    "spatial_sigma_pixels": 1.5,
+    "range_sigma": 0.05,
+    "boundary": "reflect without repeating endpoints"
+  },
+  "clahe": {
+    "tile_rows": 8,
+    "tile_columns": 8,
+    "histogram_bins": 256,
+    "clip_factor": 2
+  },
+  "gamut_limited_fraction": {
+    "denoised": 0.0021321323119860573,
+    "candidate_2": 0.025536177374243123
+  },
+  "elapsed_seconds": 0.7593926999979885
+}
