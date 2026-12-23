@@ -1,0 +1,15 @@
+# Ignore everything at the workspace root except tracked project deliverables
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/cs270_student_kit_v1.0/
+
+# Exclude Python caches, virtual environments, and packaged archives
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+submission_*.zip
+.DS_Store
+Thumbs.db
