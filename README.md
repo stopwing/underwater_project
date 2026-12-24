@@ -1,4 +1,6 @@
-# CS270 Project 5 — 水下图像增强（Part A）
+# CS270 Project 5 — 水下图像增强（A 与 C 联调）
+
+现有 8 张课程图和 A、C 各 2 张拓展图。B 的融合方法及另外 2 张拓展图待合入。详见 [C 的复现、结果说明和融合接口](cs270_student_kit_v1.0/README_C.md)。项目源码仅供本组课程作业使用。
 
 ## 仓库结构
 
@@ -8,8 +10,13 @@
 └── cs270_student_kit_v1.0/
     ├── main.py                   # 官方入口（仅修改 Section 1）
     ├── part_a.py                 # 新增：Part A 核心实现
-    ├── input/                    # 8 张官方原图 + 2 张 A 新增拓展图
-    └── output/part_a/            # Part A 输出结果（10 图 × 4 文件）
+    ├── part_c.py                 # 统一评价与批处理
+    ├── c_metrics.py              # sRGB、CIELAB 和 UCIQE
+    ├── c_baselines.py            # 简化暗通道与直接加权
+    ├── c_plots.py                # 配对图与变化量图
+    ├── input/                    # 当前 12 张原图
+    ├── output/part_a/            # 两张候选图、掩膜和参数
+    └── output/part_c/            # 本地生成的评价结果
 ```
 
 ---
@@ -38,7 +45,7 @@
 
 ---
 
-## 2. 相比官方套件新增与修改的代码
+## 2. Part A 相比官方套件新增与修改的代码
 
 官方自带文件（`VERSION`、`cs270_io.py`、`requirements.txt`、`verify_submission.py`、`PYTHON_POLICY.md`、`README_STUDENT.md`）均未修改。仅做以下两处变动：
 
@@ -78,7 +85,7 @@ params = res.parameters                     # dict
 
 ```bash
 cd cs270_student_kit_v1.0
-python -B main.py                                    # 批量处理 ./input -> ./output/part_a/
+python -B main.py                                    # 批量处理 ./input -> ./output/part_a/ 和 ./output/part_c/
 python -B part_a.py input/img1.png output/debug_img1 # 单图调试
 ```
 
@@ -114,7 +121,7 @@ params = json.loads((folder / "params.json").read_text(encoding="utf-8"))
 
 ## 4. 输出结果与保存位置
 
-所有输出位于 `cs270_student_kit_v1.0/output/part_a/<图像名>/`（共 10 个子目录、40 个文件），每个子目录包含：
+A 的输出位于 `cs270_student_kit_v1.0/output/part_a/<图像名>/`。A 最初上传了 10 张图的结果，运行入口后会对所有原图重新生成以下文件。
 
 | 文件 | 格式 | 说明 |
 | :--- | :--- | :--- |

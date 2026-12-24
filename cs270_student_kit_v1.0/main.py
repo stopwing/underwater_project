@@ -13,16 +13,24 @@ from cs270_io import iter_video, list_images, load_image, save_image
 
 def run(input_dir: Path, output_dir: Path) -> None:
     from part_a import process_image, save_result
+    from part_c import evaluate_image, write_tables
 
-    images = [Path(path) for path in list_images(input_dir, recursive=True)]
+    images = [Path(path) for path in list_images(input_dir, recursive=True)
+              if not Path(path).stem.casefold().endswith("_enhanced_example")]
     if not images:
         raise ValueError(f"Place the original image files inside {input_dir}.")
 
     result_paths = [image.relative_to(input_dir).with_suffix("") for image in images]
     if len({path.as_posix().casefold() for path in result_paths}) != len(images):
         raise ValueError("Original images in the same input folder must have distinct stems.")
+    rows, timings = [], []
     for image, relative in zip(images, result_paths):
-        save_result(output_dir / "part_a" / relative, process_image(image))
+        result = process_image(image)
+        save_result(output_dir / "part_a" / relative, result)
+        scores, timing = evaluate_image(image, relative, result, output_dir / "part_c")
+        rows.extend(scores)
+        timings.append(timing)
+    write_tables(output_dir / "part_c", rows, timings)
 
 
 # DO NOT MODIFY BELOW THIS LINE
